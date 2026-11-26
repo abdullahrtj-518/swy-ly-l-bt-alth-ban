@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لعبة الثعبان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="title-group">
+        <h1>لعبة الثعبان</h1>
+        <span class="badge" id="statusBadge">جاهز</span>
+      </div>
+
+      <div class="scores">
+        <div class="score-card">
+          <span class="score-label">النتيجة</span>
+          <strong class="score-value" id="score">0</strong>
+        </div>
+        <div class="score-card best">
+          <span class="score-label">أعلى نتيجة</span>
+          <strong class="score-value" id="highScore">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-bar" aria-label="إعدادات اللعبة">
+      <div class="control-group">
+        <label for="difficultySelect">السرعة:</label>
+        <select id="difficultySelect">
+          <option value="slow">بطيء</option>
+          <option value="normal" selected>متوسط</option>
+          <option value="fast">سريع</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="wallModeSelect">الجدران:</label>
+        <select id="wallModeSelect">
+          <option value="solid" selected>صلبة</option>
+          <option value="wrap">مفتوحة</option>
+        </select>
+      </div>
+
+      <div class="action-buttons">
+        <button type="button" id="soundBtn" class="icon-btn" title="تشغيل/كتم الصوت" aria-pressed="true">
+          🔊
+        </button>
+        <button type="button" id="pauseBtn" class="secondary-btn" disabled>
+          إيقاف مؤقت
+        </button>
+        <button type="button" id="restartBtn" class="secondary-btn">
+          إعادة
+        </button>
+      </div>
+    </section>
+
+    <section class="board-wrapper">
+      <canvas id="gameCanvas" width="480" height="480" aria-label="لوحة لعبة الثعبان"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="overlay-card">
+          <h2 id="overlayTitle">مستعد للعب؟</h2>
+          <p id="overlayMessage">استخدم الأسهم أو WASD أو اسحب على الشاشة للتحكم بالثعبان.</p>
+          <p class="overlay-bonus-hint">🍎 تفاحة عادية: +10 | ⭐ تفاحة ذهبية مؤقتة: +30</p>
+          <button type="button" id="startBtn" class="primary-btn">ابدأ اللعب</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="touch-controls" aria-label="أزرار التحكم باللمس">
+      <div class="dpad" dir="ltr">
+        <button type="button" class="dpad-btn up" data-dir="up" aria-label="أعلى">▲</button>
+        <button type="button" class="dpad-btn left" data-dir="left" aria-label="يسار">◀</button>
+        <button type="button" class="dpad-btn right" data-dir="right" aria-label="يمين">▶</button>
+        <button type="button" class="dpad-btn down" data-dir="down" aria-label="أسفل">▼</button>
+      </div>
+    </section>
+
+    <footer class="footer-hint">
+      <span>اختصارات: الأسهم / WASD للتحرك • مسافة للإيقاف المؤقت • Enter للبدء</span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

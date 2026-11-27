@@ -37,7 +37,6 @@
   const overlay = document.getElementById('overlay');
   const overlayTitle = document.getElementById('overlayTitle');
   const overlayMessage = document.getElementById('overlayMessage');
-  const dpadButtons = document.querySelectorAll('.dpad-btn');
 
   let audioCtx = null;
   let soundEnabled = true;
@@ -544,15 +543,6 @@
     if (state === 'running') {
       enqueueDirection(nextDir);
     }
-  });
-
-  dpadButtons.forEach((btn) => {
-    const dir = btn.dataset.dir;
-    btn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      if (state === 'ready') startGame();
-      if (state === 'running') enqueueDirection(dir);
-    });
   });
 
   canvas.addEventListener('touchstart', (e) => {

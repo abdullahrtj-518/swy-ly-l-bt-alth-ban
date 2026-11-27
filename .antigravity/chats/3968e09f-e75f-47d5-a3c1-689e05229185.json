@@ -52,6 +52,18 @@
       "created_at": "2026-11-27T00:01:55.869Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "cbd0506e-3b26-4ed3-8524-28a99fb6eb6f",
+      "role": "user",
+      "content": "شيل ازارير التحكم وخليها باللمس فقط",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-low",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-27T00:03:04.172Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }

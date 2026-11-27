@@ -284,56 +284,6 @@ button:disabled {
   border-radius: 10px;
 }
 
-.touch-controls {
-  display: none;
-  justify-content: center;
-  margin-top: 2px;
-}
-
-.dpad {
-  display: grid;
-  grid-template-columns: repeat(3, 76px);
-  grid-template-rows: repeat(3, 68px);
-  gap: 10px;
-}
-
-.dpad-btn {
-  background: #1e293b;
-  color: var(--text-main);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  font-size: 1.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  touch-action: manipulation;
-}
-
-.dpad-btn:active {
-  background: var(--accent);
-  color: #022c22;
-}
-
-.dpad-btn.up {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.dpad-btn.left {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.dpad-btn.right {
-  grid-column: 3;
-  grid-row: 2;
-}
-
-.dpad-btn.down {
-  grid-column: 2;
-  grid-row: 3;
-}
-
 .footer-hint {
   text-align: center;
   font-size: 0.8rem;
@@ -341,10 +291,6 @@ button:disabled {
 }
 
 @media (hover: none) and (pointer: coarse), (max-width: 600px) {
-  .touch-controls {
-    display: flex;
-  }
-
   .footer-hint {
     display: none;
   }

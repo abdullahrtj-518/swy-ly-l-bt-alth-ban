@@ -292,17 +292,17 @@ button:disabled {
 
 .dpad {
   display: grid;
-  grid-template-columns: repeat(3, 56px);
-  grid-template-rows: repeat(3, 50px);
-  gap: 6px;
+  grid-template-columns: repeat(3, 76px);
+  grid-template-rows: repeat(3, 68px);
+  gap: 10px;
 }
 
 .dpad-btn {
   background: #1e293b;
   color: var(--text-main);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  font-size: 1.2rem;
+  border-radius: 16px;
+  font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;

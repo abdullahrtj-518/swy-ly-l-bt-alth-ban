@@ -28,6 +28,30 @@
       "created_at": "2026-11-26T23:59:59.704Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "d5e171ea-6c1a-4a39-a2cf-d55503a9d31e",
+      "role": "user",
+      "content": "كبر لي ازارير التحكم",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-low",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-27T00:01:46.807Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "181f63ab-f917-4ab1-a031-315d0528d131",
+      "role": "agent",
+      "content": "تم تكبير أزرار التحكم باللمس في [style.css](file:///home/agent/workspace/style.css) (أصبحت `76px × 68px` مع تباعد أكبر وأيقونات أوضح لتسهيل الضغط عليها).\n\nيمكنك معاينة التحديث من هنا:\nhttps://antigravity.luch.dev/site/6e23c873-e5fa-49f6-8548-69bec2723afc/d6e6beb9a96094e49c4a11e7/",
+      "status": "completed",
+      "model": "gemini-4-hydrogen-low",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "d5e171ea-6c1a-4a39-a2cf-d55503a9d31e",
+      "created_at": "2026-11-27T00:01:55.869Z",
+      "sender": "macOS",
+      "is_cancelled": false
     }
   ]
 }

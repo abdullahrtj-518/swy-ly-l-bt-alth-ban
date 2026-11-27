@@ -341,19 +341,29 @@
     ctx.fill();
   }
 
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvasLogicalSize = rect.width;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
   function drawGrid(cellSize) {
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.065)';
     ctx.lineWidth = 1;
     for (let i = 1; i < GRID_SIZE; i++) {
       const pos = Math.floor(i * cellSize) + 0.5;
       ctx.beginPath();
       ctx.moveTo(pos, 0);
-      ctx.lineTo(pos, canvas.height);
+      ctx.lineTo(pos, canvasLogicalSize);
       ctx.stroke();
 
       ctx.beginPath();
       ctx.moveTo(0, pos);
-      ctx.lineTo(canvas.width, pos);
+      ctx.lineTo(canvasLogicalSize, pos);
       ctx.stroke();
     }
   }
@@ -374,8 +384,14 @@
     ctx.arc(fx, fy, radius, 0, Math.PI * 2);
     ctx.fill();
 
-    // Small leaf highlight
+    // Glossy highlight on apple
     ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(fx - radius * 0.28, fy - radius * 0.28, radius * 0.26, radius * 0.14, -0.7, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Small leaf highlight
     ctx.fillStyle = '#34d399';
     ctx.beginPath();
     ctx.ellipse(fx + radius * 0.25, fy - radius * 0.85, radius * 0.3, radius * 0.16, -0.5, 0, Math.PI * 2);
@@ -408,42 +424,73 @@
     }
   }
 
-  function drawSnake(cellSize) {
+  function drawSnake(cellSize, now) {
     const total = snake.length;
 
     for (let i = total - 1; i >= 0; i--) {
       const seg = snake[i];
       const isHead = i === 0;
-      const pad = isHead ? 1.5 : 2.5;
+      const pad = isHead ? 1.5 : 2.4;
       const x = seg.x * cellSize + pad;
       const y = seg.y * cellSize + pad;
       const size = cellSize - pad * 2;
-      const radius = isHead ? size * 0.35 : size * 0.28;
+      const radius = isHead ? size * 0.38 : size * 0.3;
 
       const t = total > 1 ? i / (total - 1) : 0;
-      const lightness = Math.round(52 - t * 20);
-      ctx.fillStyle = isHead ? '#34d399' : `hsl(158, 76%, ${lightness}%)`;
+      const lightness = Math.round(52 - t * 22);
+      ctx.fillStyle = isHead ? '#34d399' : `hsl(158, 78%, ${lightness}%)`;
 
       ctx.save();
       if (isHead) {
-        ctx.shadowColor = 'rgba(52, 211, 153, 0.45)';
-        ctx.shadowBlur = 12;
+        ctx.shadowColor = 'rgba(52, 211, 153, 0.5)';
+        ctx.shadowBlur = 14;
       }
       drawRoundedRect(x, y, size, size, radius);
+
+      // Subtle scale highlight
+      if (!isHead && i % 2 === 0) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.beginPath();
+        ctx.arc(x + size * 0.5, y + size * 0.5, size * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
 
       if (isHead) {
+        drawTongue(seg, cellSize, now);
         drawEyes(seg, cellSize);
       }
     }
+  }
+
+  function drawTongue(head, cellSize, now) {
+    // Flick tongue periodically when running
+    if (state !== 'running' || Math.sin(now * 0.008) < 0.45) return;
+    const vec = DIRECTIONS[direction];
+    const cx = (head.x + 0.5) * cellSize + vec.x * cellSize * 0.46;
+    const cy = (head.y + 0.5) * cellSize + vec.y * cellSize * 0.46;
+    const len = cellSize * 0.24;
+    const tipX = cx + vec.x * len;
+    const tipY = cy + vec.y * len;
+
+    ctx.save();
+    ctx.strokeStyle = '#fb7185';
+    ctx.lineWidth = Math.max(1.5, cellSize * 0.08);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(tipX, tipY);
+    ctx.stroke();
+    ctx.restore();
   }
 
   function drawEyes(head, cellSize) {
     const cx = (head.x + 0.5) * cellSize;
     const cy = (head.y + 0.5) * cellSize;
     const offsetForward = cellSize * 0.16;
-    const offsetSide = cellSize * 0.18;
-    const eyeRadius = Math.max(2, cellSize * 0.095);
+    const offsetSide = cellSize * 0.19;
+    const scleraRadius = Math.max(2.5, cellSize * 0.125);
+    const pupilRadius = Math.max(1.4, cellSize * 0.068);
 
     const vec = DIRECTIONS[direction];
     const perp = { x: -vec.y, y: vec.x };
@@ -453,10 +500,16 @@
     const e2x = cx + vec.x * offsetForward - perp.x * offsetSide;
     const e2y = cy + vec.y * offsetForward - perp.y * offsetSide;
 
+    ctx.fillStyle = '#ecfdf5';
+    ctx.beginPath();
+    ctx.arc(e1x, e1y, scleraRadius, 0, Math.PI * 2);
+    ctx.arc(e2x, e2y, scleraRadius, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.fillStyle = '#022c22';
     ctx.beginPath();
-    ctx.arc(e1x, e1y, eyeRadius, 0, Math.PI * 2);
-    ctx.arc(e2x, e2y, eyeRadius, 0, Math.PI * 2);
+    ctx.arc(e1x + vec.x * 1.2, e1y + vec.y * 1.2, pupilRadius, 0, Math.PI * 2);
+    ctx.arc(e2x + vec.x * 1.2, e2y + vec.y * 1.2, pupilRadius, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -482,14 +535,42 @@
     }
   }
 
-  function render(now) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  function updateAndDrawFloatingTexts() {
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const ft = floatingTexts[i];
+      ft.y -= 0.7;
+      ft.life -= 0.03;
+      if (ft.life <= 0) {
+        floatingTexts.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = ft.life;
+      ctx.fillStyle = ft.color;
+      ctx.font = '800 15px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    }
+  }
 
-    const cellSize = canvas.width / GRID_SIZE;
+  function render(now) {
+    ctx.clearRect(0, 0, canvasLogicalSize, canvasLogicalSize);
+
+    ctx.save();
+    if (shakeTime > 0) {
+      shakeTime--;
+      const mag = (shakeTime / 14) * 5;
+      ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
+    }
+
+    const cellSize = canvasLogicalSize / GRID_SIZE;
     drawGrid(cellSize);
     drawFood(cellSize, now);
-    drawSnake(cellSize);
+    drawSnake(cellSize, now);
     updateAndDrawParticles();
+    updateAndDrawFloatingTexts();
+    ctx.restore();
   }
 
   function loop(now) {
@@ -588,6 +669,8 @@
   }, { passive: true });
 
   // Initialize
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
   resetGame();
   setStatus('ready');
   showOverlay('مستعد للعب؟', 'استخدم الأسهم أو WASD أو اسحب على الشاشة للتحكم بالثعبان.', 'ابدأ اللعب');

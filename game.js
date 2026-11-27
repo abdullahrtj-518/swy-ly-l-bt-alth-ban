@@ -47,6 +47,9 @@
   let food = { x: 0, y: 0 };
   let bonusFood = null; // { x, y, expiresAt }
   let particles = [];
+  let floatingTexts = [];
+  let shakeTime = 0;
+  let canvasLogicalSize = 480;
 
   let score = 0;
   let highScore = Number(localStorage.getItem(HIGH_SCORE_KEY) || 0);
@@ -180,13 +183,13 @@
   }
 
   function spawnParticles(gridX, gridY, color) {
-    const cellSize = canvas.width / GRID_SIZE;
+    const cellSize = canvasLogicalSize / GRID_SIZE;
     const cx = (gridX + 0.5) * cellSize;
     const cy = (gridY + 0.5) * cellSize;
 
-    for (let i = 0; i < 12; i++) {
-      const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.35;
-      const speed = 1.4 + Math.random() * 2.5;
+    for (let i = 0; i < 14; i++) {
+      const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.35;
+      const speed = 1.5 + Math.random() * 2.8;
       particles.push({
         x: cx,
         y: cy,
@@ -196,6 +199,17 @@
         color,
       });
     }
+  }
+
+  function spawnFloatingText(gridX, gridY, text, color) {
+    const cellSize = canvasLogicalSize / GRID_SIZE;
+    floatingTexts.push({
+      x: (gridX + 0.5) * cellSize,
+      y: (gridY + 0.3) * cellSize,
+      text,
+      color,
+      life: 1,
+    });
   }
 
   function resetGame() {
@@ -209,6 +223,8 @@
     inputQueue = [];
     bonusFood = null;
     particles = [];
+    floatingTexts = [];
+    shakeTime = 0;
     score = 0;
     scoreEl.textContent = '0';
     spawnFood();
@@ -235,6 +251,7 @@
 
   function endGame(won = false) {
     setStatus('gameover');
+    if (!won) shakeTime = 14;
     playGameOverSound();
     const title = won ? 'فوز رائع! 🏆' : 'انتهت اللعبة!';
     const msg = won
@@ -300,6 +317,7 @@
       updateScore(10);
       playEatSound(false);
       spawnParticles(food.x, food.y, '#fb7185');
+      spawnFloatingText(food.x, food.y, '+10', '#fda4af');
       if (snake.length === GRID_SIZE * GRID_SIZE) {
         endGame(true);
         return;
@@ -310,6 +328,7 @@
       updateScore(30);
       playEatSound(true);
       spawnParticles(bonusFood.x, bonusFood.y, '#fbbf24');
+      spawnFloatingText(bonusFood.x, bonusFood.y, '+30', '#fde047');
       bonusFood = null;
     } else {
       snake.pop();
